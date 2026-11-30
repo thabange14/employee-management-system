@@ -1,8 +1,10 @@
-# Employee Management System (SQL)
+# Employee Management System
 
-A MySQL database project for managing employees, departments, jobs, attendance, leave and payroll.
+A MySQL database with a Java console application for managing employees, departments, jobs, attendance, leave and payroll.
 
 ## Features
+
+**Database (MySQL 8)**
 - Tables with primary keys, foreign keys, CHECK rules and a generated `net_pay` column
 - Employee-to-manager relationship (self-referencing table)
 - A view joining employee, job, department and manager details
@@ -11,10 +13,18 @@ A MySQL database project for managing employees, departments, jobs, attendance, 
 - Reports: JOINs, GROUP BY, subqueries, attendance and payroll summaries
 - Recursive CTE org chart
 
-## Files
-| File | Purpose |
+**Java console app (JDBC)**
+1. List all employees
+2. Give a raise
+3. Add an employee
+4. Department summary
+5. Pending leave requests
+6. Approve or reject leave
+
+## Project structure
+| Path | Purpose |
 |------|---------|
-| `setup.sh` | Rebuilds the whole database in one command |
+| `setup.sh` | Builds the database and creates the app user |
 | `sql/01_schema.sql` | Creates the database and tables |
 | `sql/02_seed.sql` | Adds sample data |
 | `sql/03_queries.sql` | Example reports |
@@ -22,21 +32,30 @@ A MySQL database project for managing employees, departments, jobs, attendance, 
 | `sql/05_triggers.sql` | Salary audit and validation triggers |
 | `sql/06_procedures.sql` | Raise, terminate, payroll and leave procedures |
 | `sql/07_org_chart.sql` | Company reporting tree |
+| `src/main/java/ems/` | Java application (DB, EmployeeDAO, Main) |
+| `pom.xml` | Maven build file |
+
+## Requirements
+- MySQL 8
+- Java 21 or newer
+- Maven
 
 ## How to run
 ```bash
+sudo apt update && sudo apt install -y mysql-server   # only if MySQL is not installed
 bash setup.sh
+mvn -q compile exec:java
+```
+
+To run the SQL reports on their own:
+```bash
 sudo mysql < sql/03_queries.sql
 sudo mysql < sql/07_org_chart.sql
 ```
 
-## Try it
-```sql
-CALL sp_give_raise(4, 10);
-CALL sp_review_leave(3, 'APPROVED');
-CALL sp_generate_payroll('2026-11-15');
-SELECT * FROM salary_audit;
-```
+## Notes
+- The database login in `DB.java` is for local practice only. Do not reuse it for a real system.
+- The salary range trigger checks new employees only, not salary updates.
 
 ## Built with
-MySQL 8, developed in GitHub Codespaces.
+MySQL 8, Java, Maven and JDBC, developed in GitHub Codespaces.
