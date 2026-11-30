@@ -12,6 +12,7 @@ public class Main {
             System.out.println("=== Employee Management System ===");
             System.out.println("1. List all employees");
             System.out.println("2. Give a raise");
+            System.out.println("3. Add an employee");
             System.out.println("0. Exit");
             System.out.print("Choose: ");
 
@@ -27,6 +28,30 @@ public class Main {
                         double percent = Double.parseDouble(in.nextLine().trim());
                         dao.giveRaise(id, percent);
                     }
+                    case "3" -> {
+                        System.out.print("First name: ");
+                        String first = in.nextLine().trim();
+                        System.out.print("Last name: ");
+                        String last = in.nextLine().trim();
+                        System.out.print("Email: ");
+                        String email = in.nextLine().trim();
+                        System.out.print("Hire date (YYYY-MM-DD): ");
+                        String hireDate = in.nextLine().trim();
+                        System.out.println("Jobs: 1 CTO, 2 Software Engineer, 3 HR Manager, "
+                                + "4 Accountant, 5 Sales Executive, 6 Finance Manager");
+                        System.out.print("Job ID: ");
+                        int jobId = Integer.parseInt(in.nextLine().trim());
+                        System.out.println("Departments: 1 Engineering, 2 Human Resources, 3 Finance, 4 Sales");
+                        System.out.print("Department ID: ");
+                        int deptId = Integer.parseInt(in.nextLine().trim());
+                        System.out.print("Manager ID (press Enter for none): ");
+                        String m = in.nextLine().trim();
+                        Integer managerId = m.isEmpty() ? null : Integer.valueOf(m);
+                        System.out.print("Salary: ");
+                        double salary = Double.parseDouble(in.nextLine().trim());
+
+                        dao.addEmployee(first, last, email, hireDate, jobId, deptId, managerId, salary);
+                    }
                     case "0" -> {
                         System.out.println("Goodbye!");
                         return;
@@ -35,6 +60,8 @@ public class Main {
                 }
             } catch (NumberFormatException e) {
                 System.out.println("Please type a number.");
+            } catch (IllegalArgumentException e) {
+                System.out.println("Invalid date. Use the format YYYY-MM-DD, e.g. 2026-12-01.");
             } catch (Exception e) {
                 System.out.println("Error: " + e.getMessage());
             }

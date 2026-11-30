@@ -72,4 +72,35 @@ public class EmployeeDAO {
             }
         }
     }
+    
+    public void addEmployee(String first, String last, String email, String hireDate,
+                            int jobId, int deptId, Integer managerId, double salary) throws SQLException {
+        String sql = "INSERT INTO employees "
+                   + "(first_name, last_name, email, hire_date, job_id, department_id, manager_id, salary) "
+                   + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+
+        try (Connection conn = DB.connect();
+             PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+
+            ps.setString(1, first);
+            ps.setString(2, last);
+            ps.setString(3, email);
+            ps.setDate(4, java.sql.Date.valueOf(hireDate));
+            ps.setInt(5, jobId);
+            ps.setInt(6, deptId);
+            if (managerId == null) {
+                ps.setNull(7, java.sql.Types.INTEGER);
+            } else {
+                ps.setInt(7, managerId);
+            }
+            ps.setDouble(8, salary);
+            ps.executeUpdate();
+
+            try (ResultSet keys = ps.getGeneratedKeys()) {
+                if (keys.next()) {
+                    System.out.println("Employee added with ID " + keys.getInt(1));
+                }
+            }
+        }
+    }
 }
