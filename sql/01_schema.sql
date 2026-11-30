@@ -77,3 +77,9 @@ CREATE TABLE attendance (
     UNIQUE KEY uq_employee_day (employee_id, work_date),
     FOREIGN KEY (employee_id) REFERENCES employees(employee_id) ON DELETE CASCADE
 );
+
+-- Indexes for common searches
+CREATE INDEX idx_emp_name      ON employees (last_name, first_name);
+CREATE INDEX idx_emp_status    ON employees (status);
+CREATE INDEX idx_leave_status  ON leave_requests (status);
+CREATE INDEX idx_payroll_month ON payroll (pay_month);
