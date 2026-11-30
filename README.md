@@ -13,7 +13,7 @@ A MySQL database with a Java console application for managing employees, departm
 - Reports: JOINs, GROUP BY, subqueries, attendance and payroll summaries
 - Recursive CTE org chart
 ## Screenshot
-![Employee Management System](docs/Screenshot.png)
+![Employee Management System](docs/screenshot.png)
 
 **Java console app (JDBC)**
 1. List all employees
