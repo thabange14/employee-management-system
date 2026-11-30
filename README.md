@@ -22,6 +22,9 @@ A MySQL database with a Java console application for managing employees, departm
 4. Department summary
 5. Pending leave requests
 6. Approve or reject leave
+7. Terminate an employee
+8. Generate monthly payroll
+9. Search by last name
 
 ## Project structure
 | Path | Purpose |

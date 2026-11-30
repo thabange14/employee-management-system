@@ -232,4 +232,42 @@ public class EmployeeDAO {
                     + after + " in total for " + date.substring(0, 7) + ").");
         }
     }
+    
+    public void searchByLastName(String text) throws SQLException {
+        String sql = "SELECT e.employee_id, CONCAT(e.first_name, ' ', e.last_name) AS full_name, "
+                   + "j.title AS job_title, d.name AS department, e.salary, e.status "
+                   + "FROM employees e "
+                   + "JOIN jobs j ON j.job_id = e.job_id "
+                   + "JOIN departments d ON d.department_id = e.department_id "
+                   + "WHERE e.last_name LIKE ? "
+                   + "ORDER BY e.last_name, e.first_name";
+
+        try (Connection conn = DB.connect();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, text + "%");
+
+            try (ResultSet rs = ps.executeQuery()) {
+                boolean any = false;
+                while (rs.next()) {
+                    if (!any) {
+                        System.out.printf("%-4s %-20s %-18s %-16s %10s  %s%n",
+                                "ID", "Name", "Job", "Department", "Salary", "Status");
+                        System.out.println("-".repeat(80));
+                        any = true;
+                    }
+                    System.out.printf("%-4d %-20s %-18s %-16s %10.2f  %s%n",
+                            rs.getInt("employee_id"),
+                            rs.getString("full_name"),
+                            rs.getString("job_title"),
+                            rs.getString("department"),
+                            rs.getDouble("salary"),
+                            rs.getString("status"));
+                }
+                if (!any) {
+                    System.out.println("No employees found.");
+                }
+            }
+        }
+    }
 }

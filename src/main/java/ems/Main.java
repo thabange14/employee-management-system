@@ -18,6 +18,7 @@ public class Main {
             System.out.println("6. Approve or reject leave");
             System.out.println("7. Terminate an employee");
             System.out.println("8. Generate monthly payroll");
+            System.out.println("9. Search by last name");
             System.out.println("0. Exit");
             System.out.print("Choose: ");
 
@@ -75,6 +76,15 @@ public class Main {
                         System.out.print("Any date in the month (YYYY-MM-DD): ");
                         String date = in.nextLine().trim();
                         dao.generatePayroll(date);
+                    }
+                    case "9" -> {
+                        System.out.print("Last name starts with: ");
+                        String text = in.nextLine().trim();
+                        if (text.isEmpty()) {
+                            System.out.println("Please type at least one letter.");
+                        } else {
+                            dao.searchByLastName(text);
+                        }
                     }
                     case "0" -> {
                         System.out.println("Goodbye!");
