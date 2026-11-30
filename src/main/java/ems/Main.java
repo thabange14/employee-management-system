@@ -13,6 +13,7 @@ public class Main {
             System.out.println("1. List all employees");
             System.out.println("2. Give a raise");
             System.out.println("3. Add an employee");
+            System.out.println("4. Department summary");
             System.out.println("0. Exit");
             System.out.print("Choose: ");
 
@@ -52,6 +53,7 @@ public class Main {
 
                         dao.addEmployee(first, last, email, hireDate, jobId, deptId, managerId, salary);
                     }
+                    case "4" -> dao.departmentSummary();
                     case "0" -> {
                         System.out.println("Goodbye!");
                         return;

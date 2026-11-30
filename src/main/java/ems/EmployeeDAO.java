@@ -103,4 +103,32 @@ public class EmployeeDAO {
             }
         }
     }
+    
+    public void departmentSummary() throws SQLException {
+        String sql = "SELECT d.name AS department, "
+                   + "COUNT(e.employee_id) AS headcount, "
+                   + "COALESCE(ROUND(AVG(e.salary), 2), 0) AS avg_salary, "
+                   + "COALESCE(SUM(e.salary), 0) AS total_cost "
+                   + "FROM departments d "
+                   + "LEFT JOIN employees e ON e.department_id = d.department_id "
+                   + "GROUP BY d.department_id, d.name "
+                   + "ORDER BY headcount DESC";
+
+        try (Connection conn = DB.connect();
+             Statement st = conn.createStatement();
+             ResultSet rs = st.executeQuery(sql)) {
+
+            System.out.printf("%-18s %9s %12s %14s%n",
+                    "Department", "Headcount", "Avg Salary", "Total Cost");
+            System.out.println("-".repeat(56));
+
+            while (rs.next()) {
+                System.out.printf("%-18s %9d %12.2f %14.2f%n",
+                        rs.getString("department"),
+                        rs.getInt("headcount"),
+                        rs.getDouble("avg_salary"),
+                        rs.getDouble("total_cost"));
+            }
+        }
+    }
 }
