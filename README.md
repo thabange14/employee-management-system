@@ -43,7 +43,9 @@ A MySQL database with a Java console application for managing employees, departm
 - Maven
 
 ## How to run
+Choose a password for the app's database user, then build the database and start the app:
 ```bash
+export DB_PASS=choose_a_password
 sudo apt update && sudo apt install -y mysql-server   # only if MySQL is not installed
 bash setup.sh
 mvn -q compile exec:java
@@ -56,7 +58,7 @@ sudo mysql < sql/07_org_chart.sql
 ```
 
 ## Notes
-- The database login in `DB.java` is for local practice only. Do not reuse it for a real system.
+- The database password is read from the `DB_PASS` environment variable and is not stored in the code.
 - The salary range trigger checks new employees only, not salary updates.
 
 ## Built with
