@@ -131,4 +131,49 @@ public class EmployeeDAO {
             }
         }
     }
+    
+    public void listPendingLeave() throws SQLException {
+        String sql = "SELECT l.leave_id, CONCAT(e.first_name, ' ', e.last_name) AS employee, "
+                   + "l.leave_type, l.start_date, l.end_date, "
+                   + "DATEDIFF(l.end_date, l.start_date) + 1 AS days, l.reason "
+                   + "FROM leave_requests l "
+                   + "JOIN employees e ON e.employee_id = l.employee_id "
+                   + "WHERE l.status = 'PENDING' "
+                   + "ORDER BY l.start_date";
+
+        try (Connection conn = DB.connect();
+             Statement st = conn.createStatement();
+             ResultSet rs = st.executeQuery(sql)) {
+
+            System.out.printf("%-4s %-20s %-10s %-12s %-12s %5s  %s%n",
+                    "ID", "Employee", "Type", "Start", "End", "Days", "Reason");
+            System.out.println("-".repeat(85));
+
+            boolean any = false;
+            while (rs.next()) {
+                any = true;
+                System.out.printf("%-4d %-20s %-10s %-12s %-12s %5d  %s%n",
+                        rs.getInt("leave_id"),
+                        rs.getString("employee"),
+                        rs.getString("leave_type"),
+                        rs.getDate("start_date"),
+                        rs.getDate("end_date"),
+                        rs.getInt("days"),
+                        rs.getString("reason"));
+            }
+            if (!any) {
+                System.out.println("No pending leave requests.");
+            }
+        }
+    }
+
+    public void reviewLeave(int leaveId, String decision) throws SQLException {
+        try (Connection conn = DB.connect();
+             CallableStatement cs = conn.prepareCall("{CALL sp_review_leave(?, ?)}")) {
+            cs.setInt(1, leaveId);
+            cs.setString(2, decision);
+            cs.execute();
+            System.out.println("Leave request " + leaveId + " is now " + decision + ".");
+        }
+    }
 }

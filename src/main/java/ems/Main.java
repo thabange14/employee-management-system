@@ -14,6 +14,8 @@ public class Main {
             System.out.println("2. Give a raise");
             System.out.println("3. Add an employee");
             System.out.println("4. Department summary");
+            System.out.println("5. Pending leave requests");
+            System.out.println("6. Approve or reject leave");
             System.out.println("0. Exit");
             System.out.print("Choose: ");
 
@@ -54,6 +56,14 @@ public class Main {
                         dao.addEmployee(first, last, email, hireDate, jobId, deptId, managerId, salary);
                     }
                     case "4" -> dao.departmentSummary();
+                    case "5" -> dao.listPendingLeave();
+                    case "6" -> {
+                        System.out.print("Leave request ID: ");
+                        int leaveId = Integer.parseInt(in.nextLine().trim());
+                        System.out.print("Decision (APPROVED or REJECTED): ");
+                        String decision = in.nextLine().trim().toUpperCase();
+                        dao.reviewLeave(leaveId, decision);
+                    }
                     case "0" -> {
                         System.out.println("Goodbye!");
                         return;
