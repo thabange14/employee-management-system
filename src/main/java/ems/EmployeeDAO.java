@@ -176,4 +176,60 @@ public class EmployeeDAO {
             System.out.println("Leave request " + leaveId + " is now " + decision + ".");
         }
     }
+    
+    public void terminateEmployee(int id) throws SQLException {
+        try (Connection conn = DB.connect()) {
+            String status = null;
+            try (PreparedStatement ps = conn.prepareStatement(
+                    "SELECT status FROM employees WHERE employee_id = ?")) {
+                ps.setInt(1, id);
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (rs.next()) status = rs.getString(1);
+                }
+            }
+
+            if (status == null) {
+                System.out.println("No employee with ID " + id);
+                return;
+            }
+            if (status.equals("TERMINATED")) {
+                System.out.println("Employee " + id + " is already terminated.");
+                return;
+            }
+
+            try (CallableStatement cs = conn.prepareCall("{CALL sp_terminate_employee(?)}")) {
+                cs.setInt(1, id);
+                cs.execute();
+            }
+            System.out.println("Employee " + id + " is now TERMINATED.");
+        }
+    }
+
+    private int countPayslips(Connection conn, java.sql.Date month) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM payroll WHERE pay_month = DATE_FORMAT(?, '%Y-%m-01')";
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setDate(1, month);
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getInt(1);
+            }
+        }
+    }
+
+    public void generatePayroll(String date) throws SQLException {
+        java.sql.Date month = java.sql.Date.valueOf(date);
+
+        try (Connection conn = DB.connect()) {
+            int before = countPayslips(conn, month);
+
+            try (CallableStatement cs = conn.prepareCall("{CALL sp_generate_payroll(?)}")) {
+                cs.setDate(1, month);
+                cs.execute();
+            }
+
+            int after = countPayslips(conn, month);
+            System.out.println((after - before) + " new payslips created ("
+                    + after + " in total for " + date.substring(0, 7) + ").");
+        }
+    }
 }

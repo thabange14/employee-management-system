@@ -16,6 +16,8 @@ public class Main {
             System.out.println("4. Department summary");
             System.out.println("5. Pending leave requests");
             System.out.println("6. Approve or reject leave");
+            System.out.println("7. Terminate an employee");
+            System.out.println("8. Generate monthly payroll");
             System.out.println("0. Exit");
             System.out.print("Choose: ");
 
@@ -63,6 +65,16 @@ public class Main {
                         System.out.print("Decision (APPROVED or REJECTED): ");
                         String decision = in.nextLine().trim().toUpperCase();
                         dao.reviewLeave(leaveId, decision);
+                    }
+                    case "7" -> {
+                        System.out.print("Employee ID to terminate: ");
+                        int id = Integer.parseInt(in.nextLine().trim());
+                        dao.terminateEmployee(id);
+                    }
+                    case "8" -> {
+                        System.out.print("Any date in the month (YYYY-MM-DD): ");
+                        String date = in.nextLine().trim();
+                        dao.generatePayroll(date);
                     }
                     case "0" -> {
                         System.out.println("Goodbye!");
