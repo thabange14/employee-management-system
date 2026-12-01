@@ -12,8 +12,24 @@ A MySQL database with a Java console application for managing employees, departm
 - Stored procedures: give raise, terminate employee, generate monthly payroll, approve or reject leave
 - Reports: JOINs, GROUP BY, subqueries, attendance and payroll summaries
 - Recursive CTE org chart
-## Screenshot
-![Employee Management System](docs/screenshot.png)
+
+## Screenshots
+
+**Main menu**
+
+![Main menu](docs/screenshot.png)
+
+**Demo 1**
+
+![Demo 1](docs/demo-1.png)
+
+**Demo 2**
+
+![Demo 2](docs/demo-2.png)
+
+**Demo 3**
+
+![Demo 3](docs/demo-3.png)
 
 **Java console app (JDBC)**
 1. List all employees
